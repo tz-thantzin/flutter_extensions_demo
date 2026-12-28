@@ -21,7 +21,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get partThree => 'Extensiones, parte 3';
 
   @override
+  String get partFour => 'Extensiones, parte 4';
+
+  @override
   String get partTwoTitle => 'Extensiones de Flutter — Parte 2';
+
+  @override
+  String get partFourTitle => 'Extensiones de Flutter — Parte 4';
 
   @override
   String get contextExample => 'Ejemplo de extensión de contexto';

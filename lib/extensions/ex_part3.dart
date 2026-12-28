@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// Adds focused layout helpers without hiding the underlying Flutter widgets.
 extension LayoutExtensions on Widget {
   Widget paddingOnly({
     double left = 0,
     double top = 0,
     double right = 0,
     double bottom = 0,
-  }) =>
-      Padding(
-        padding: EdgeInsets.only(
-          left: left,
-          top: top,
-          right: right,
-          bottom: bottom,
-        ),
-        child: this,
-      );
+  }) => Padding(
+    padding: EdgeInsets.only(
+      left: left,
+      top: top,
+      right: right,
+      bottom: bottom,
+    ),
+    child: this,
+  );
 
   Widget marginSymmetric({double horizontal = 0, double vertical = 0}) =>
       Container(
@@ -35,20 +33,20 @@ extension LayoutExtensions on Widget {
     Color borderColor = Colors.blueGrey,
     double borderWidth = 1,
     double radius = 12,
-  }) =>
-      DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          border: Border.all(color: borderColor, width: borderWidth),
-          borderRadius: BorderRadius.circular(radius),
-        ),
-        child: this,
-      );
+  }) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: borderColor, width: borderWidth),
+      borderRadius: BorderRadius.circular(radius),
+    ),
+    child: this,
+  );
 
+  /// Out-of-range values are clamped to 0..1.
   Widget faded(double opacity) =>
-      Opacity(opacity: opacity.clamp(0.0, 1.0).toDouble(), child: this);
+      Opacity(opacity: opacity.clamp(0.0, 1.0), child: this);
 
-  /// Rotates in quarter turns, matching [RotatedBox] conventions.
+  /// One turn is 90 degrees clockwise.
   Widget quarterTurns(int turns) =>
       RotatedBox(quarterTurns: turns, child: this);
 }
@@ -56,18 +54,16 @@ extension LayoutExtensions on Widget {
 extension StringDisplayExtensions on String {
   bool get isBlank => trim().isEmpty;
 
-  String get capitalizeFirst => isEmpty
-      ? this
-      : '${this[0].toUpperCase()}${substring(1)}';
+  // Uses characters rather than indexes so emoji don't get cut in half.
+  String get capitalizeFirst =>
+      isEmpty ? this : '${characters.first.toUpperCase()}${characters.skip(1)}';
 
-  String get titleCase => trim()
-      .split(RegExp(r'\s+'))
-      .where((word) => word.isNotEmpty)
-      .map((word) => word.capitalizeFirst)
-      .join(' ');
+  String get titleCase => _words.map((word) => word.capitalizeFirst).join(' ');
 
-  String get initials {
-    final words = trim().split(RegExp(r'\s+')).where((word) => word.isNotEmpty);
-    return words.take(2).map((word) => word[0].toUpperCase()).join();
-  }
+  /// First letter of the first two words.
+  String get initials =>
+      _words.take(2).map((word) => word.characters.first.toUpperCase()).join();
+
+  Iterable<String> get _words =>
+      split(RegExp(r'\s+')).where((word) => word.isNotEmpty);
 }

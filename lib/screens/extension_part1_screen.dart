@@ -4,6 +4,7 @@ import '../extensions/ex_part1.dart';
 
 class ExtensionPart1Screen extends StatefulWidget {
   const ExtensionPart1Screen({super.key});
+
   static const routeName = '/extension_part1';
 
   @override
@@ -11,7 +12,7 @@ class ExtensionPart1Screen extends StatefulWidget {
 }
 
 class _ExtensionPart1ScreenState extends State<ExtensionPart1Screen> {
-  bool showMessage = true;
+  bool _showMessage = true;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class _ExtensionPart1ScreenState extends State<ExtensionPart1Screen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Text('Tap Me!').paddingAll(16).card().onTap(() {
+            const Text('Tap Me!').paddingAll(16).card().onTap(() {
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(const SnackBar(content: Text('Card tapped!')));
@@ -37,20 +38,20 @@ class _ExtensionPart1ScreenState extends State<ExtensionPart1Screen> {
 
             const SizedBox(height: 20),
 
-            Text(
+            const Text(
               'This text can be hidden.',
-            ).visible(showMessage).paddingAll(12).card(),
+            ).visible(_showMessage).paddingAll(12).card(),
 
             const SizedBox(height: 12),
 
             ElevatedButton(
-              onPressed: () => setState(() => showMessage = !showMessage),
-              child: Text(showMessage ? 'Hide Message' : 'Show Message'),
+              onPressed: () => setState(() => _showMessage = !_showMessage),
+              child: Text(_showMessage ? 'Hide Message' : 'Show Message'),
             ),
 
             const SizedBox(height: 30),
 
-            Text(
+            const Text(
               'Colored Container',
             ).paddingAll(20).backgroundColor(Colors.amber.shade100).card(),
 
@@ -58,12 +59,12 @@ class _ExtensionPart1ScreenState extends State<ExtensionPart1Screen> {
 
             Row(
               children: [
-                Text('Left Box')
+                const Text('Left Box')
                     .backgroundColor(Colors.purple.shade100)
                     .paddingAll(12)
                     .center()
                     .expanded(),
-                Text('Right Box')
+                const Text('Right Box')
                     .backgroundColor(Colors.green.shade100)
                     .paddingAll(12)
                     .center()
@@ -76,7 +77,7 @@ class _ExtensionPart1ScreenState extends State<ExtensionPart1Screen> {
             Container(
               height: 120,
               color: Colors.grey.shade200,
-              child: Text('Aligned Bottom Right')
+              child: const Text('Aligned Bottom Right')
                   .backgroundColor(Colors.blue.shade100)
                   .paddingAll(8)
                   .card()

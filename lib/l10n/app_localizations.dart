@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -122,11 +119,23 @@ abstract class AppLocalizations {
   /// **'Extension Part 3'**
   String get partThree;
 
+  /// No description provided for @partFour.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension Part 4'**
+  String get partFour;
+
   /// No description provided for @partTwoTitle.
   ///
   /// In en, this message translates to:
   /// **'Flutter Extensions — Part 2'**
   String get partTwoTitle;
+
+  /// No description provided for @partFourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Extensions — Part 4'**
+  String get partFourTitle;
 
   /// No description provided for @contextExample.
   ///

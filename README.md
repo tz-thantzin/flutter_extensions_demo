@@ -8,11 +8,12 @@ A small Flutter app with hands-on examples of Dart extension methods. It shows h
 
 ## Examples
 
-The app has three example pages:
+The app has four example pages:
 
 - **Part 1:** taps, padding, margins, visibility, centering, flex, cards, clipping, backgrounds, and alignment.
 - **Part 2:** tooltips, scrolling, text styles, opacity animation, safe area, debounced input, `BuildContext` helpers, snackbars, controller utilities, and dates.
 - **Part 3:** directional padding, symmetric margins, sizing, borders, opacity, rotation, and string display helpers.
+- **Part 4:** gaps, durations, number formatting, separated widgets, grouping and totals, text fallbacks, colors, calendar days, theme shortcuts, and hiding the keyboard.
 
 Each example is implemented in `lib/extensions/` and used on its corresponding screen in `lib/screens/`.
 

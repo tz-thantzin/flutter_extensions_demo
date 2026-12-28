@@ -4,7 +4,9 @@
   "partOne": "Extension Part 1",
   "partTwo": "Extension Part 2",
   "partThree": "Extension Part 3",
+  "partFour": "Extension Part 4",
   "partTwoTitle": "Flutter Extensions — Part 2",
+  "partFourTitle": "Flutter Extensions — Part 4",
   "contextExample": "Context Extension Example",
   "showSnackBar": "Show SnackBar",
   "profileSaved": "Profile saved successfully!"

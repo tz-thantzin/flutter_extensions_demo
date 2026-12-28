@@ -21,7 +21,8 @@ class ExtensionPart3Screen extends StatelessWidget {
         children: [
           _ExampleCard(
             title: 'Directional padding and margin',
-            code: 'Text(...).paddingOnly(left: 16).marginSymmetric(vertical: 8)',
+            code:
+                'Text(...).paddingOnly(left: 16).marginSymmetric(vertical: 8)',
             child: const Text('Only the left side has extra padding.')
                 .paddingOnly(left: 16, top: 8, bottom: 8)
                 .marginSymmetric(vertical: 8)
@@ -32,10 +33,7 @@ class ExtensionPart3Screen extends StatelessWidget {
             code: 'Icon(...).sized(width: 72, height: 56).bordered(...)',
             child: const Icon(Icons.extension, color: Colors.deepPurple)
                 .sized(width: 72, height: 56)
-                .bordered(
-                  borderColor: Colors.deepPurple,
-                  radius: 10,
-                ),
+                .bordered(borderColor: Colors.deepPurple, radius: 10),
           ),
           _ExampleCard(
             title: 'Opacity and rotation',
@@ -43,10 +41,16 @@ class ExtensionPart3Screen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Icon(Icons.lightbulb, size: 36, color: Colors.orange)
-                    .faded(0.55),
-                Icon(Icons.arrow_forward, size: 36, color: Colors.blue)
-                    .quarterTurns(1),
+                const Icon(
+                  Icons.lightbulb,
+                  size: 36,
+                  color: Colors.orange,
+                ).faded(0.55),
+                const Icon(
+                  Icons.arrow_forward,
+                  size: 36,
+                  color: Colors.blue,
+                ).quarterTurns(1),
               ],
             ),
           ),
@@ -64,11 +68,15 @@ class ExtensionPart3Screen extends StatelessWidget {
           ),
           _ExampleCard(
             title: 'Chain extensions with Flutter widgets',
-            code: 'Text(...).paddingOnly(...).bordered(...).marginSymmetric(...)',
-            child: Text('Each helper returns a widget, so calls can be chained.')
-                .paddingOnly(left: 12, right: 12, top: 10, bottom: 10)
-                .bordered(borderColor: Colors.teal, radius: 8)
-                .marginSymmetric(vertical: 4),
+            code:
+                'Text(...).paddingOnly(...).bordered(...).marginSymmetric(...)',
+            child:
+                const Text(
+                      'Each helper returns a widget, so calls can be chained.',
+                    )
+                    .paddingOnly(left: 12, right: 12, top: 10, bottom: 10)
+                    .bordered(borderColor: Colors.teal, radius: 8)
+                    .marginSymmetric(vertical: 4),
           ),
         ],
       ),

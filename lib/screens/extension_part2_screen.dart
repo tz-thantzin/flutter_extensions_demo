@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_extensions_demo/extensions/ex_part1.dart';
-import 'package:flutter_extensions_demo/extensions/ex_part2.dart';
+
+import '../extensions/ex_part1.dart';
+import '../extensions/ex_part2.dart';
 
 class ExtensionPart2Screen extends StatefulWidget {
   const ExtensionPart2Screen({super.key});
+
   static const routeName = '/extension_part2';
 
   @override
@@ -11,36 +13,35 @@ class ExtensionPart2Screen extends StatefulWidget {
 }
 
 class _ExtensionPart2ScreenState extends State<ExtensionPart2Screen> {
-  bool isVisible = true;
-  final controller = TextEditingController();
+  bool _isVisible = true;
+  final _searchController = TextEditingController();
   late final VoidCallback _removeDebouncedListener;
 
   @override
   void initState() {
     super.initState();
-    _removeDebouncedListener = controller.addDebouncedListener(() {
-      debugPrint('Search: ${controller.trimmed}');
+    _removeDebouncedListener = _searchController.addDebouncedListener(() {
+      debugPrint('Search: ${_searchController.trimmed}');
     });
   }
 
   @override
   void dispose() {
     _removeDebouncedListener();
-    controller.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final now = DateTime.now();
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.partTwoTitle),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(context.l10n.partTwoTitle), centerTitle: true),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Icon(
+            const Icon(
               Icons.info,
             ).tooltip('More Information').paddingAll(16).card().center(),
 
@@ -52,35 +53,32 @@ class _ExtensionPart2ScreenState extends State<ExtensionPart2Screen> {
 
             const SizedBox(height: 20),
 
-            Text(
+            const Text(
               'Stylish Text',
             ).bold().color(Colors.blue).size(18).paddingAll(8),
 
             const SizedBox(height: 20),
 
-            Text(
+            const Text(
               'Fade In/Out Text',
-            ).animateOpacity(visible: isVisible).paddingAll(12).card(),
+            ).animateOpacity(visible: _isVisible).paddingAll(12).card(),
 
             const SizedBox(height: 12),
+
             ElevatedButton(
-              onPressed: () => setState(() => isVisible = !isVisible),
-              child: Text(isVisible ? 'Hide Text' : 'Show Text'),
+              onPressed: () => setState(() => _isVisible = !_isVisible),
+              child: Text(_isVisible ? 'Hide Text' : 'Show Text'),
             ),
 
             const SizedBox(height: 20),
 
-            Column(
-              children: [
-                TextField(
-                  controller: controller,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
-                    hintText: 'Type something here...', // <-- added hint text
-                  ),
-                ).paddingAll(8).card(),
-              ],
-            ),
+            TextField(
+              controller: _searchController,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Type something here...',
+              ),
+            ).paddingAll(8).card(),
 
             const SizedBox(height: 20),
 
@@ -101,8 +99,9 @@ class _ExtensionPart2ScreenState extends State<ExtensionPart2Screen> {
             const SizedBox(height: 20),
 
             Text(
-              'DateTime: ${DateTime.now().toShortDate()} ${DateTime.now().toTime()}',
+              'DateTime: ${now.toShortDate()} ${now.toTime()}',
             ).paddingAll(12).card(),
+
             const SizedBox(height: 100),
           ],
         ),
